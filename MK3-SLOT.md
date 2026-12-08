@@ -1,0 +1,70 @@
+# MK2 in the MK3 slot (keeps the Jam)
+
+The main project connects the MK2 where the software would connect a **Jam**. This variant uses the **MK3** place instead, so the Jam keeps working. Use it only if you have no MK3: an MK3 will not connect in the patched copy.
+
+Provided as is, with no support. Based on [nexushouser92/Obsidian-MK2-Connect](https://github.com/nexushouser92/Obsidian-MK2-Connect) (MIT, see [LICENSE](LICENSE)).
+
+## Tested
+
+Intel iMac, macOS 14.8.9, Maschine 3.7.1, MK2 and Jam connected together:
+
+- Standalone: works.
+- VST3 plugin: **tested in Bitwig only.**
+- AU plugin: **not tested.**
+- Apple Silicon: not supported.
+
+You need Python 3 (Xcode Command Line Tools) and the MK2 driver. If the script does not find the code it expects, it stops without changing the installed software.
+
+Run the commands from this folder, with Maschine and every DAW closed.
+
+## Standalone
+
+Check first (changes nothing):
+
+```bash
+python3 -B mk3_to_mk2_mac.py check
+```
+
+Make `~/Applications/Maschine 3 MK2.app`. The installed Maschine 3 stays original.
+
+```bash
+python3 -B mk3_to_mk2_mac.py copy
+```
+
+Undo: delete that copy. After a Maschine update: delete it and run `copy` again.
+
+## VST3 plugin
+
+Unlike the standalone, this **replaces the installed plugin**. The original is kept in `~/Maschine-originals`.
+
+1. Make a patched, re-signed copy:
+
+```bash
+python3 -B mk3_to_mk2_mac.py copy "/Library/Audio/Plug-Ins/VST3/Maschine 3.vst3" "$HOME/Maschine-mk2/Maschine 3.vst3"
+```
+
+2. Move the original out of the plugin folder:
+
+```bash
+mkdir "$HOME/Maschine-originals" && sudo mv "/Library/Audio/Plug-Ins/VST3/Maschine 3.vst3" "$HOME/Maschine-originals/"
+```
+
+3. Put the patched copy in its place:
+
+```bash
+sudo mv "$HOME/Maschine-mk2/Maschine 3.vst3" "/Library/Audio/Plug-Ins/VST3/" && sudo chown -R root:wheel "/Library/Audio/Plug-Ins/VST3/Maschine 3.vst3"
+```
+
+To undo:
+
+```bash
+sudo mv "/Library/Audio/Plug-Ins/VST3/Maschine 3.vst3" "$HOME/Maschine-mk2/" && sudo mv "$HOME/Maschine-originals/Maschine 3.vst3" "/Library/Audio/Plug-Ins/VST3/" && rmdir "$HOME/Maschine-originals"
+```
+
+## AU plugin (not tested)
+
+The same steps with `/Library/Audio/Plug-Ins/Components/Maschine 3.component` in place of the VST3 path. Use a different folder for its original.
+
+## After a Maschine update
+
+The update installs original plugins again. Move the old `~/Maschine-originals` and `~/Maschine-mk2` folders away (they hold the previous version; do not put it back over the new one), then repeat the steps.

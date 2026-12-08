@@ -4,6 +4,8 @@
 
 Connect your MK2 controller on macOS and Windows.
 
+**Have a Jam and no MK3?** This fork can put the MK2 in the MK3 slot instead, on Intel Macs: see [MK3-SLOT.md](MK3-SLOT.md).
+
 This is an unofficial project. You need an installed and activated copy of the compatible version 3 software and the MK2 controller driver.
 
 **Latest update:** the MK2 now works both standalone and when the software is loaded as a plugin inside a DAW.

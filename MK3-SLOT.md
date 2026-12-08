@@ -9,11 +9,11 @@ Provided as is, with no support. Based on [nexushouser92/Obsidian-MK2-Connect](h
 Intel iMac, macOS 14.8.9, Maschine 3.7.1, MK2 and Jam connected together:
 
 - Standalone: works.
-- VST3 plugin: **tested in Bitwig only.**
+- VST3 plugin: **tested in Bitwig only.** That test used a plugin patched and signed the same way by a separate local tool. The manual commands below were rehearsed on stand-in folders, not on the installed plugin.
 - AU plugin: **not tested.**
 - Apple Silicon: not supported.
 
-You need Python 3 (Xcode Command Line Tools) and the MK2 driver. If the script does not find the code it expects, it stops without changing the installed software.
+You need Python 3 (Xcode Command Line Tools). The original project also asks for the MK2 controller driver. If the script does not find the code it expects, it stops without changing the installed software.
 
 Run the commands from this folder, with Maschine and every DAW closed.
 

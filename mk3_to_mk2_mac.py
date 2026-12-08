@@ -137,7 +137,14 @@ def make_copy(source=SOURCE, dest=COPY):
     print(f"written {dest}")
 
 
+def apple_silicon():
+    # sysctl, not platform.machine(): that says x86_64 under Rosetta.
+    return subprocess.run(["sysctl", "-n", "hw.optional.arm64"], capture_output=True, text=True).stdout.strip() == "1"
+
+
 if __name__ == "__main__":
+    if apple_silicon():
+        sys.exit("ABORTED: Intel Macs only. Nothing was changed.")
     if sys.argv[1:] == ["check"]:
         state, patches = read(SOURCE)
         print(state)

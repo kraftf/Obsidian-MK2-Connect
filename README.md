@@ -1,5 +1,7 @@
 # Obsidian MK2 Connect
 
+> This is a fork of [nexushouser92/Obsidian-MK2-Connect](https://github.com/nexushouser92/Obsidian-MK2-Connect). The downloads below are the original project's and use the Jam slot.
+
 ![Obsidian MK2 Connect](assets/obsidian-mk2-connect.jpg)
 
 Connect your MK2 controller on macOS and Windows.
@@ -12,7 +14,7 @@ This is an unofficial project. You need an installed and activated copy of the c
 
 ## macOS
 
-1. Download the macOS ZIP from [Releases](../../releases) and extract it.
+1. Download the macOS ZIP from [Releases](https://github.com/nexushouser92/Obsidian-MK2-Connect/releases) and extract it.
 2. Close the music software and any DAW hosting it as a plugin, then open **MK2 Activator**.
 3. Click **Enable MK2** and enter your Mac administrator password.
 4. Connect your MK2 and open the music software or your DAW.
@@ -21,7 +23,7 @@ Requires macOS 11 or later and Python 3, available with the Xcode Command Line T
 
 ## Windows
 
-1. Download **MK2 Activator.exe** from [Releases](../../releases).
+1. Download **MK2 Activator.exe** from [Releases](https://github.com/nexushouser92/Obsidian-MK2-Connect/releases).
 2. Close the music software and any DAW hosting it as a plugin.
 3. Click **Enable MK2**, then connect your MK2 and open the music software or your DAW.
 

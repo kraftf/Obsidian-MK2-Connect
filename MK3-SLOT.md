@@ -55,16 +55,40 @@ mkdir "$HOME/Maschine-originals" && sudo mv "/Library/Audio/Plug-Ins/VST3/Maschi
 sudo mv "$HOME/Maschine-mk2/Maschine 3.vst3" "/Library/Audio/Plug-Ins/VST3/" && sudo chown -R root:wheel "/Library/Audio/Plug-Ins/VST3/Maschine 3.vst3"
 ```
 
-To undo:
+To undo (it does nothing if the saved original is not there):
 
 ```bash
-sudo mv "/Library/Audio/Plug-Ins/VST3/Maschine 3.vst3" "$HOME/Maschine-mk2/" && sudo mv "$HOME/Maschine-originals/Maschine 3.vst3" "/Library/Audio/Plug-Ins/VST3/" && rmdir "$HOME/Maschine-originals"
+test -d "$HOME/Maschine-originals/Maschine 3.vst3" && sudo mv "/Library/Audio/Plug-Ins/VST3/Maschine 3.vst3" "$HOME/Maschine-mk2/" && sudo mv "$HOME/Maschine-originals/Maschine 3.vst3" "/Library/Audio/Plug-Ins/VST3/" && rmdir "$HOME/Maschine-originals"
 ```
 
 ## AU plugin (not tested)
 
-The same steps with `/Library/Audio/Plug-Ins/Components/Maschine 3.component` in place of the VST3 path. Use a different folder for its original.
+The original is kept in `~/Maschine-originals-au`.
+
+1. Make a patched, re-signed copy:
+
+```bash
+python3 -B mk3_to_mk2_mac.py copy "/Library/Audio/Plug-Ins/Components/Maschine 3.component" "$HOME/Maschine-mk2/Maschine 3.component"
+```
+
+2. Move the original out of the plugin folder:
+
+```bash
+mkdir "$HOME/Maschine-originals-au" && sudo mv "/Library/Audio/Plug-Ins/Components/Maschine 3.component" "$HOME/Maschine-originals-au/"
+```
+
+3. Put the patched copy in its place:
+
+```bash
+sudo mv "$HOME/Maschine-mk2/Maschine 3.component" "/Library/Audio/Plug-Ins/Components/" && sudo chown -R root:wheel "/Library/Audio/Plug-Ins/Components/Maschine 3.component"
+```
+
+To undo (it does nothing if the saved original is not there):
+
+```bash
+test -d "$HOME/Maschine-originals-au/Maschine 3.component" && sudo mv "/Library/Audio/Plug-Ins/Components/Maschine 3.component" "$HOME/Maschine-mk2/" && sudo mv "$HOME/Maschine-originals-au/Maschine 3.component" "/Library/Audio/Plug-Ins/Components/" && rmdir "$HOME/Maschine-originals-au"
+```
 
 ## After a Maschine update
 
-The update installs original plugins again. Move the old `~/Maschine-originals` and `~/Maschine-mk2` folders away (they hold the previous version; do not put it back over the new one), then repeat the steps.
+The update installs original plugins again. Move the old `~/Maschine-originals`, `~/Maschine-originals-au` and `~/Maschine-mk2` folders away (they hold the previous version; do not put it back over the new one), then repeat the steps.
